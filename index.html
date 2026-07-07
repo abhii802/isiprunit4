@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4 — Cyber Security Prevention, Cyber Law & Intellectual Property Rights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1f44;
+    --deep-blue:#0d3b7a;
+    --blue:#125ec2;
+    --sky:#1e88e5;
+    --light-blue:#5fa8e8;
+    --pale-blue:#e7f2fd;
+    --paler-blue:#f3f8fe;
+    --white:#ffffff;
+    --ink:#0a1f44;
+    --ink-soft:#31517d;
+    --line:#cfe1f6;
+    --shadow: 0 10px 30px rgba(10,31,68,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; font-family:'Inter',sans-serif; color:var(--ink); background:var(--white); line-height:1.7;}
+  h1,h2,h3,h4{font-family:'Poppins',sans-serif; margin:0; color:var(--navy);}
+  a{color:var(--blue);}
+  p{margin:0 0 14px 0; color:var(--ink-soft);}
+  ul,ol{color:var(--ink-soft); padding-left:22px;}
+  li{margin-bottom:8px;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  .topstrip{height:6px; width:100%; background:linear-gradient(90deg,var(--navy),var(--blue),var(--sky),var(--light-blue));}
+
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg,var(--navy) 0%, var(--deep-blue) 45%, var(--blue) 100%);
+    color:var(--white); padding:80px 24px 100px; overflow:hidden; text-align:center;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(255,255,255,0.08) 0, transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(255,255,255,0.08) 0, transparent 40%);
+  }
+  .shield-wrap{position:relative; z-index:2;}
+  .shield{
+    width:86px; height:96px; margin:0 auto 22px; background: var(--white);
+    clip-path: polygon(50% 0%, 100% 20%, 100% 55%, 50% 100%, 0% 55%, 0% 20%);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 0 0 6px rgba(255,255,255,0.12);
+  }
+  .shield::after{content:"⚖️"; font-size:32px;}
+  .hero .eyebrow{letter-spacing:0.2em; text-transform:uppercase; font-size:0.8rem; color:var(--light-blue); font-weight:600; margin-bottom:14px; position:relative; z-index:2;}
+  .hero h1{color:var(--white); font-size:clamp(1.9rem, 4.6vw, 3rem); font-weight:800; letter-spacing:-0.02em; max-width:920px; margin:0 auto 16px; position:relative; z-index:2;}
+  .hero .lead{max-width:720px; margin:0 auto; color:#cfe1f6; font-size:1.06rem; position:relative; z-index:2;}
+  .hero-stats{position:relative; z-index:2; display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:36px;}
+  .hero-stat{background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); border-radius:12px; padding:14px 20px; min-width:150px;}
+  .hero-stat b{display:block; font-size:1.4rem; color:var(--white); font-family:'Poppins',sans-serif;}
+  .hero-stat span{font-size:0.8rem; color:#bcd6f5;}
+
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+  .toc{
+    background:var(--paler-blue); border:1px solid var(--line); border-radius:20px;
+    padding:30px 30px 20px; margin:-60px auto 70px; position:relative; z-index:5;
+    max-width:1100px; box-shadow:var(--shadow);
+  }
+  .toc h2{font-size:1.15rem; margin-bottom:16px; display:flex; align-items:center; gap:10px;}
+  .toc h2::before{content:"🧭"; font-size:1.1rem;}
+  .toc-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:12px;}
+  .toc-item{display:flex; align-items:center; gap:12px; background:var(--white); border:1px solid var(--line); border-radius:12px; padding:12px 14px; text-decoration:none; transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;}
+  .toc-item:hover{transform:translateY(-2px); box-shadow:0 6px 16px rgba(18,94,194,0.15); border-color:var(--sky);}
+  .toc-num{flex:0 0 auto; width:32px; height:32px; border-radius:8px; background:var(--blue); color:var(--white); display:flex; align-items:center; justify-content:center; font-family:'Poppins',sans-serif; font-weight:700; font-size:0.82rem;}
+  .toc-item span.label{color:var(--navy); font-weight:600; font-size:0.9rem; line-height:1.3;}
+  .toc-section-label{grid-column:1/-1; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--sky); font-weight:700; margin:14px 0 -2px;}
+
+  section.topic{padding:70px 0 20px; border-top:1px solid var(--line);}
+  section.topic:first-of-type{border-top:none;}
+  .topic-head{display:flex; align-items:center; gap:18px; margin-bottom:8px;}
+  .topic-badge{flex:0 0 auto; width:54px; height:54px; border-radius:14px; background:linear-gradient(135deg,var(--blue),var(--sky)); color:var(--white); display:flex; align-items:center; justify-content:center; font-family:'Poppins',sans-serif; font-weight:800; font-size:1.2rem; box-shadow:0 8px 18px rgba(18,94,194,0.28);}
+  .topic-eyebrow{text-transform:uppercase; letter-spacing:0.14em; font-size:0.75rem; color:var(--sky); font-weight:700; margin-bottom:4px;}
+  .topic h2{font-size:1.55rem;}
+  .topic-intro{background:var(--pale-blue); border-left:4px solid var(--blue); padding:16px 20px; border-radius:10px; margin:22px 0 28px;}
+  .topic-intro p{margin:0; color:var(--navy); font-weight:500;}
+
+  h3.subhead{font-size:1.12rem; color:var(--deep-blue); margin:32px 0 12px; display:flex; align-items:center; gap:10px;}
+  h3.subhead .dot{width:10px; height:10px; border-radius:50%; background:var(--sky); flex:0 0 auto;}
+
+  .card-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:16px; margin:18px 0 10px;}
+  .card{background:var(--white); border:1px solid var(--line); border-radius:14px; padding:18px; box-shadow:0 4px 14px rgba(10,31,68,0.05);}
+  .card h4{font-size:0.98rem; color:var(--deep-blue); margin-bottom:8px; display:flex; gap:8px; align-items:center;}
+  .card p{font-size:0.9rem; margin:0;}
+
+  table.simple{width:100%; border-collapse:collapse; margin:16px 0 10px; font-size:0.9rem; background:var(--white); border-radius:12px; overflow:hidden; box-shadow:0 4px 14px rgba(10,31,68,0.05);}
+  table.simple th{background:var(--navy); color:var(--white); text-align:left; padding:12px 14px; font-family:'Poppins',sans-serif; font-weight:600; font-size:0.82rem;}
+  table.simple td{padding:11px 14px; border-bottom:1px solid var(--line); color:var(--ink-soft);}
+  table.simple tr:nth-child(even) td{background:var(--paler-blue);}
+
+  .flow-wrap{background:var(--paler-blue); border:1px dashed var(--light-blue); border-radius:18px; padding:28px 20px; margin:22px 0 30px;}
+  .flow-title{text-align:center; font-family:'Poppins',sans-serif; font-weight:700; color:var(--navy); font-size:0.92rem; margin-bottom:22px; text-transform:uppercase; letter-spacing:0.06em;}
+  .flow-row{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px;}
+  .flow-step{background:var(--white); border:2px solid var(--blue); border-radius:12px; padding:12px 14px; min-width:118px; max-width:150px; text-align:center; font-size:0.8rem; font-weight:600; color:var(--navy); box-shadow:0 4px 10px rgba(18,94,194,0.12);}
+  .flow-step .num{display:block; width:22px; height:22px; line-height:22px; background:var(--blue); color:var(--white); border-radius:50%; margin:0 auto 6px; font-size:0.7rem; font-family:'Poppins',sans-serif;}
+  .flow-step small{display:block; font-weight:400; color:var(--ink-soft); margin-top:4px; font-size:0.7rem;}
+  .flow-arrow{color:var(--sky); font-size:1.4rem; font-weight:700; padding:0 2px;}
+  .flow-loop{text-align:center; margin-top:16px; color:var(--deep-blue); font-weight:600; font-size:0.85rem;}
+
+  /* firewall packet layers diagram */
+  .stack{display:flex; flex-direction:column; gap:8px; max-width:460px; margin:20px auto;}
+  .stack-layer{
+    background:var(--white); border:2px solid var(--blue); border-radius:10px;
+    padding:12px 16px; display:flex; justify-content:space-between; align-items:center;
+    font-size:0.85rem; font-weight:600; color:var(--navy);
+  }
+  .stack-layer .tag{background:var(--pale-blue); color:var(--deep-blue); padding:3px 10px; border-radius:20px; font-size:0.7rem; font-weight:700;}
+
+  /* concentric layers (infra security) */
+  .layers{display:flex; align-items:center; justify-content:center; padding:20px 0;}
+  .layer{border-radius:50%; display:flex; align-items:flex-start; justify-content:center; color:var(--white); font-family:'Poppins',sans-serif; font-weight:700; text-align:center; padding-top:18px;}
+  .layer1{width:340px; height:340px; background:var(--navy); font-size:0.82rem;}
+  .layer2{width:260px; height:260px; background:var(--deep-blue); font-size:0.8rem;}
+  .layer3{width:180px; height:180px; background:var(--blue); font-size:0.76rem;}
+  .layer4{width:100px; height:100px; background:var(--sky); font-size:0.68rem; padding-top:32px;}
+
+  /* org chart */
+  .org{display:flex; flex-direction:column; align-items:center; gap:0; margin:24px 0;}
+  .org-node{background:var(--navy); color:var(--white); padding:12px 20px; border-radius:10px; font-family:'Poppins',sans-serif; font-weight:600; font-size:0.88rem; text-align:center;}
+  .org-connector{width:2px; height:24px; background:var(--light-blue);}
+  .org-children{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; padding-top:10px;}
+  .org-child{background:var(--white); border:2px solid var(--blue); color:var(--navy); padding:10px 14px; border-radius:10px; font-size:0.8rem; font-weight:600; text-align:center; max-width:180px;}
+  .org-child small{display:block; font-weight:400; color:var(--ink-soft); font-size:0.7rem; margin-top:4px;}
+
+  .callout{border-radius:14px; padding:18px 20px; margin:20px 0; display:flex; gap:14px; align-items:flex-start;}
+  .callout.tip{background:var(--pale-blue); border:1px solid var(--light-blue);}
+  .callout.warn{background:#eaf3fd; border:1px solid var(--blue);}
+  .callout .icon{font-size:1.4rem; flex:0 0 auto;}
+  .callout h4{margin:0 0 4px; color:var(--deep-blue); font-size:0.93rem;}
+  .callout p{margin:0; font-size:0.88rem;}
+
+  .keypoints{background:var(--navy); color:var(--white); border-radius:16px; padding:22px 26px; margin:30px 0 10px;}
+  .keypoints h4{color:var(--light-blue); font-family:'Poppins',sans-serif; margin-bottom:10px; font-size:0.92rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .keypoints ul{margin:0; padding-left:20px;}
+  .keypoints li{color:#e3f0fd; margin-bottom:6px; font-size:0.9rem;}
+
+  .backtotop{display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--blue); text-decoration:none; margin-top:26px; font-weight:600;}
+
+  footer{background:var(--navy); color:#bcd6f5; text-align:center; padding:44px 24px; margin-top:60px; font-size:0.85rem;}
+  footer .fshield{font-size:1.6rem; margin-bottom:10px;}
+  footer a{color:var(--light-blue);}
+
+  @media (max-width:600px){
+    .layer1{width:240px; height:240px;} .layer2{width:180px; height:180px;}
+    .layer3{width:130px; height:130px;} .layer4{width:80px; height:80px; font-size:0.6rem; padding-top:24px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topstrip"></div>
+
+<div class="hero">
+  <div class="shield-wrap">
+    <div class="shield"></div>
+    <div class="eyebrow">Unit 4 · Complete Study Guide</div>
+    <h1>Cyber Security Prevention, Cyber Law &amp; Intellectual Property Rights</h1>
+    <p class="lead">From configuring a firewall rule to filing a patent — this guide explains network defense, cyber law, hackers, web security, and every major branch of Intellectual Property Rights (IPR) in simple language with visual flow diagrams.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>14</b><span>Topics Covered</span></div>
+      <div class="hero-stat"><b>2</b><span>Major Themes: Security + IPR</span></div>
+      <div class="hero-stat"><b>India</b><span>Law-Focused Frameworks</span></div>
+      <div class="hero-stat"><b>Visual</b><span>Flow Diagrams Throughout</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+<nav class="toc" id="top">
+  <h2>Table of Contents</h2>
+  <div class="toc-grid">
+    <div class="toc-section-label">Part A — Cyber Security Prevention &amp; Law</div>
+    <a class="toc-item" href="#topic1"><span class="toc-num">1</span><span class="label">Firewalls and Their Types</span></a>
+    <a class="toc-item" href="#topic2"><span class="toc-num">2</span><span class="label">Firewall Configurations &amp; Rulesets</span></a>
+    <a class="toc-item" href="#topic3"><span class="toc-num">3</span><span class="label">IT Security Act, Hackers &amp; Attackers</span></a>
+    <a class="toc-item" href="#topic4"><span class="toc-num">4</span><span class="label">Web Application &amp; Digital Infrastructure Security</span></a>
+    <div class="toc-section-label">Part B — Intellectual Property Rights (IPR)</div>
+    <a class="toc-item" href="#topic5"><span class="toc-num">5</span><span class="label">Introduction to IPR &amp; Nature of IP</span></a>
+    <a class="toc-item" href="#topic6"><span class="toc-num">6</span><span class="label">The IPR Toolkit: Patents, Designs, Trade &amp; Copyright</span></a>
+    <a class="toc-item" href="#topic7"><span class="toc-num">7</span><span class="label">Copyright Law &amp; Infringement Mechanics</span></a>
+    <a class="toc-item" href="#topic8"><span class="toc-num">8</span><span class="label">Patents: The Process of Patenting</span></a>
+    <a class="toc-item" href="#topic9"><span class="toc-num">9</span><span class="label">Patent Searching, Ownership &amp; Transfer</span></a>
+    <a class="toc-item" href="#topic10"><span class="toc-num">10</span><span class="label">Patent Act of India: Provisions &amp; Compliance</span></a>
+    <a class="toc-item" href="#topic11"><span class="toc-num">11</span><span class="label">Design Process &amp; Core Principles</span></a>
+    <a class="toc-item" href="#topic12"><span class="toc-num">12</span><span class="label">The Design Act: Framework &amp; Applications</span></a>
+    <a class="toc-item" href="#topic13"><span class="toc-num">13</span><span class="label">Cyber Laws &amp; Legal Implementations</span></a>
+    <a class="toc-item" href="#topic14"><span class="toc-num">14</span><span class="label">Digital Content Protection Tools &amp; Strategies</span></a>
+  </div>
+</nav>
+
+<!-- ========== TOPIC 1: FIREWALLS ========== -->
+<section class="topic" id="topic1">
+  <div class="topic-head">
+    <div class="topic-badge">🧱</div>
+    <div><div class="topic-eyebrow">Topic 1</div><h2>Cyber Security Prevention Techniques: Firewalls and Types</h2></div>
+  </div>
+  <div class="topic-intro"><p>A firewall is like a security guard standing at the entrance of a building (your network), checking every visitor (data packet) against a list of rules before letting them in or out.</p></div>
+
+  <h3 class="subhead"><span class="dot"></span>What a Firewall Actually Does</h3>
+  <p>A firewall monitors incoming and outgoing network traffic and decides whether to <b>allow</b> or <b>block</b> it, based on a defined set of security rules. It sits between a trusted internal network (your office/home) and an untrusted external network (the internet).</p>
+
+  <h3 class="subhead"><span class="dot"></span>How a Packet Passes Through Firewall Layers</h3>
+  <div class="stack">
+    <div class="stack-layer">Application Layer Check <span class="tag">Proxy / WAF</span></div>
+    <div class="stack-layer">Session/State Check <span class="tag">Stateful Inspection</span></div>
+    <div class="stack-layer">Packet Header Check <span class="tag">Packet Filtering</span></div>
+    <div class="stack-layer">Network Interface <span class="tag">Entry Point</span></div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Types of Firewalls</h3>
+  <div class="card-grid">
+    <div class="card"><h4>📦 Packet-Filtering Firewall</h4><p>Checks only header information (source/destination IP, port) of each packet — fast but basic, cannot see the actual content.</p></div>
+    <div class="card"><h4>🔄 Stateful Inspection Firewall</h4><p>Tracks the entire state of active connections, understanding whether a packet is part of an already-approved conversation.</p></div>
+    <div class="card"><h4>🖥️ Proxy Firewall (Application-Level)</h4><p>Acts as a middleman that fully inspects application data before forwarding it, hiding the internal network's identity.</p></div>
+    <div class="card"><h4>🛡️ Next-Generation Firewall (NGFW)</h4><p>Combines traditional filtering with intrusion prevention, deep packet inspection, and application awareness.</p></div>
+    <div class="card"><h4>🌐 Web Application Firewall (WAF)</h4><p>Specifically protects websites/web apps from attacks like SQL injection and cross-site scripting.</p></div>
+    <div class="card"><h4>☁️ Cloud Firewall</h4><p>Delivered as a cloud service, protecting cloud-hosted infrastructure and remote users without physical hardware.</p></div>
+  </div>
+
+  <div class="callout tip"><div class="icon">💡</div><div><h4>Simple Way to Remember</h4><p>Packet-filtering checks the "envelope" (address only); stateful checks "who's talking to whom"; proxy/WAF actually reads the "letter inside."</p></div></div>
+
+  <div class="keypoints"><h4>Key Takeaways</h4><ul>
+    <li>A firewall is a checkpoint that decides what traffic is allowed in or out of a network.</li>
+    <li>Types range from simple packet filters to intelligent Next-Generation Firewalls and Web Application Firewalls.</li>
+    <li>Modern networks often use multiple firewall types together for layered protection.</li>
+  </ul></div>
+  <a class="backtotop" href="#top">↑ Back to Table of Contents</a>
+</section>
+
+<!-- ========== TOPIC 2: FIREWALL CONFIG & RULESETS ========== -->
+<section class="topic" id="topic2">
+  <div class="topic-head">
+    <div class="topic-badge">⚙️</div>
+    <div><div class="topic-eyebrow">Topic 2</div><h2>Firewall Configurations and Rulesets</h2></div>
+  </div>
+  <div class="topic-intro"><p>A firewall is only as good as the rules configured inside it. A ruleset is an ordered list of instructions the firewall follows, top to bottom, for every packet.</p></div>
+
+  <h3 class="subhead"><span class="dot"></span>How Rule Matching Works</h3>
+  <div class="flow-wrap">
+    <div class="flow-title">🔁 Firewall Rule Evaluation Flow</div>
+    <div class="flow-row">
+      <div class="flow-step"><span class="num">1</span>Packet Arrives<small>Source, destination, port</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">2</span>Check Rule 1<small>Match? Apply action</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">3</span>Check Rule 2, 3...<small>If no match, continue down</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">4</span>Default Rule<small>"Deny All" if nothing matched</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">5</span>Action Taken<small>Allow, Block, or Log</small></div>
+    </div>
+    <div class="flow-loop">⚡ Rules are read in order — the first matching rule wins, so rule order matters a lot.</div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Sample Firewall Ruleset</h3>
+  <table class="simple">
+    <tr><th>Rule #</th><th>Source</th><th>Destination</th><th>Port</th><th>Action</th></tr>
+    <tr><td>1</td><td>Any</td><td>Internal Web Server</td><td>443 (HTTPS)</td><td>Allow</td></tr>
+    <tr><td>2</td><td>Any</td><td>Internal Web Server</td><td>80 (HTTP)</td><td>Allow</td></tr>
+    <tr><td>3</td><td>Internal Network</td><td>Any</td><td>53 (DNS)</td><td>Allow</td></tr>
+    <tr><td>4</td><td>Any</td><td>Internal Database Server</td><td>Any</td><td>Deny</td></tr>
+    <tr><td>5 (Default)</td><td>Any</td><td>Any</td><td>Any</td><td>Deny All</td></tr>
+  </table>
+
+  <h3 class="subhead"><span class="dot"></span>Key Configuration Concepts</h3>
+  <div class="card-grid">
+    <div class="card"><h4>🚦 Default Deny Policy</h4><p>The safest configuration blocks everything by default and only opens specific, needed ports — rather than allowing everything and blocking a few.</p></div>
+    <div class="card"><h4>📝 Access Control Lists (ACLs)</h4><p>The formal list of rules defining which IP addresses, ports, or protocols are permitted or denied.</p></div>
+    <div class="card"><h4>🔍 Logging &amp; Auditing</h4><p>Recording every allowed/blocked attempt helps detect suspicious patterns and supports incident investigation later.</p></div>
+    <div class="card"><h4>🔄 Regular Rule Review</h4><p>Old, unused rules should be removed periodically — leftover "temporary" rules are a common cause of breaches.</p></div>
+  </div>
+
+  <div class="callout warn"><div class="icon">⚠️</div><div><h4>Common Mistake</h4><p>Placing a broad "Allow Any" rule near the top of the list can accidentally override more specific security rules below it — always place specific rules first.</p></div></div>
+
+  <div class="keypoints"><h4>Key Takeaways</h4><ul>
+    <li>Firewall rules are evaluated top-down, and the first match determines the action.</li>
+    <li>A "default deny" policy is the recommended safe baseline for any ruleset.</li>
+    <li>Regular auditing and cleanup of rules keeps the firewall effective over time.</li>
+  </ul></div>
+  <a class="backtotop" href="#top">↑ Back to Table of Contents</a>
+</section>
+
+<!-- ========== TOPIC 3: IT ACT, HACKERS ========== -->
+<section class="topic" id="topic3">
+  <div class="topic-head">
+    <div class="topic-badge">⚖️</div>
+    <div><div class="topic-eyebrow">Topic 3</div><h2>IT Security Act, Hackers &amp; Attackers Overview</h2></div>
+  </div>
+  <div class="topic-intro"><p>Understanding cyber law starts with knowing both the legal framework that defines crimes, and the people (hackers/attackers) whose actions those laws regulate.</p></div>
+
+  <h3 class="subhead"><span class="dot"></span>The IT Act, 2000 (Amended 2008) — Core Idea</h3>
+  <p>India's Information Technology Act gives legal recognition to electronic records and digital signatures, and defines punishable cyber offences.</p>
+  <table class="simple">
+    <tr><th>Section</th><th>Deals With</th></tr>
+    <tr><td>Section 43</td><td>Unauthorized access, damage to computer systems — civil compensation</td></tr>
+    <tr><td>Section 66</td><td>Computer-related offences (hacking) — criminal liability</td></tr>
+    <tr><td>Section 66C</td><td>Identity theft — using another person's password/digital signature</td></tr>
+    <tr><td>Section 66D</td><td>Cheating by personation using computer resources</td></tr>
+    <tr><td>Section 67</td><td>Publishing/transmitting obscene material in electronic form</td></tr>
+    <tr><td>Section 72</td><td>Breach of confidentiality and privacy</td></tr>
+  </table>
+
+  <h3 class="subhead"><span class="dot"></span>Types of Hackers</h3>
+  <div class="card-grid">
+    <div class="card"><h4>⚪ White Hat</h4><p>Ethical hackers hired to legally find and fix security weaknesses before criminals do.</p></div>
+    <div class="card"><h4>⚫ Black Hat</h4><p>Criminal hackers who break into systems illegally for personal gain or to cause damage.</p></div>
+    <div class="card"><h4>⚪⚫ Grey Hat</h4><p>Hack without permission but without malicious intent — often reporting flaws afterward, still technically illegal.</p></div>
+    <div class="card"><h4>🐣 Script Kiddie</h4><p>Inexperienced attacker using pre-built hacking tools/scripts without deep technical understanding.</p></div>
+    <div class="card"><h4>✊ Hacktivist</h4><p>Hacks to promote a political or social cause rather than for financial gain.</p></div>
+    <div class="card"><h4>🏛️ State-Sponsored Attacker</h4><p>Works for or is backed by a government, often targeting other nations' infrastructure or data.</p></div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Attacker Motivations</h3>
+  <div class="card-grid">
+    <div class="card"><h4>💰 Financial Gain</h4><p>The most common motive — stealing money, data to sell, or deploying ransomware.</p></div>
+    <div class="card"><h4>🎯 Espionage</h4><p>Stealing confidential government or corporate secrets.</p></div>
+    <div class="card"><h4>📢 Ideology</h4><p>Hacktivism aimed at making a political statement or protest.</p></div>
+    <div class="card"><h4>🧠 Challenge/Recognition</h4><p>Some attackers hack purely to prove their skill or gain reputation in hacker communities.</p></div>
+  </div>
+
+  <div class="keypoints"><h4>Key Takeaways</h4><ul>
+    <li>The IT Act, 2000 provides the legal backbone for prosecuting cyber crimes in India.</li>
+    <li>Hackers are broadly categorized by intent: White Hat (ethical), Black Hat (criminal), Grey Hat (ambiguous).</li>
+    <li>Understanding attacker motivation (money, ideology, espionage, challenge) helps predict and defend against likely attack types.</li>
+  </ul></div>
+  <a class="backtotop" href="#top">↑ Back to Table of Contents</a>
+</section>
+
+<!-- ========== TOPIC 4: WEB APP & INFRA SECURITY ========== -->
+<section class="topic" id="topic4">
+  <div class="topic-head">
+    <div class="topic-badge">🌐</div>
+    <div><div class="topic-eyebrow">Topic 4</div><h2>Web Application Security &amp; Digital Infrastructure Security</h2></div>
+  </div>
+  <div class="topic-intro"><p>A website or app is often the most exposed "front door" of an organization — it must be defended at every layer, from the code to the server room.</p></div>
+
+  <h3 class="subhead"><span class="dot"></span>Common Web Application Vulnerabilities</h3>
+  <div class="card-grid">
+    <div class="card"><h4>💉 SQL Injection</h4><p>Attacker inserts malicious database commands through an input field to steal or manipulate data.</p></div>
+    <div class="card"><h4>🖊️ Cross-Site Scripting (XSS)</h4><p>Malicious script is injected into a trusted website, running in other users' browsers.</p></div>
+    <div class="card"><h4>🔓 Broken Authentication</h4><p>Weak login/session handling lets attackers hijack user accounts.</p></div>
+    <div class="card"><h4>📂 Security Misconfiguration</h4><p>Default settings, open directories, or unnecessary features left exposed on a server.</p></div>
+    <div class="card"><h4>🔁 Cross-Site Request Forgery (CSRF)</h4><p>Tricks a logged-in user's browser into performing an unwanted action without their knowledge.</p></div>
+    <div class="card"><h4>🗝️ Sensitive Data Exposure</h4><p>Poorly encrypted personal or financial data that can be intercepted or leaked.</p></div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Digital Infrastructure Security — Layered View</h3>
+  <div class="layers">
+    <div class="layer layer1">Perimeter Security
+      <div class="layer layer2" style="margin:0 auto;">Network Security
+        <div class="layer layer3" style="margin:0 auto;">Application Security
+          <div class="layer layer4" style="margin:0 auto;">Data</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Best Practices for Web &amp; Infrastructure Security</h3>
+  <div class="card-grid">
+    <div class="card"><h4>🔐 HTTPS Everywhere</h4><p>Encrypt all data in transit using SSL/TLS certificates.</p></div>
+    <div class="card"><h4>🧪 Regular Security Testing</h4><p>Penetration testing and code review to find flaws before attackers do.</p></div>
+    <div class="card"><h4>🛡️ Web Application Firewall (WAF)</h4><p>Filters malicious requests before they reach the application (see Topic 1).</p></div>
+    <div class="card"><h4>🔑 Least Privilege Access</h4><p>Every user/system component gets only the minimum access it needs to function.</p></div>
+  </div>
+
+  <div class="keypoints"><h4>Key Takeaways</h4><ul>
+    <li>Web applications face specific risks like SQL injection, XSS, and CSRF that traditional firewalls may miss.</li>
+    <li>Digital infrastructure security works in layers: perimeter, network, application, and data.</li>
+    <li>Encryption, regular testing, and least-privilege access are foundational best practices.</li>
+  </ul></div>
+  <a class="backtotop" href="#top">↑ Back to Table of Contents</a>
+</section>
+
+<!-- ========== TOPIC 5: INTRO TO IPR ========== -->
+<section class="topic" id="topic5">
+  <div class="topic-head">
+    <div class="topic-badge">💡</div>
+    <div><div class="topic-eyebrow">Topic 5</div><h2>Introduction to IPR &amp; Nature of Intellectual Property</h2></div>
+  </div>
+  <div class="topic-intro"><p>Intellectual Property Rights (IPR) protect creations of the mind — inventions, designs, brands, and creative works — the same way property law protects a house or a car.</p></div>
+
+  <h3 class="subhead"><span class="dot"></span>Why IPR Exists</h3>
+  <p>Without legal protection, anyone could copy an inventor's idea, an author's book, or a company's brand name without paying or crediting the creator. IPR gives creators exclusive rights for a defined period, encouraging innovation and creativity by rewarding effort.</p>
+
+  <h3 class="subhead"><span class="dot"></span>The Main Branches of Intellectual Property</h3>
+  <div class="card-grid">
+    <div class="card"><h4>🧪 Patent</h4><p>Protects new inventions — a product or process that is new, useful, and non-obvious.</p></div>
+    <div class="card"><h4>©️ Copyright</h4><p>Protects original creative works — books, music, films, software code, art.</p></div>
+    <div class="card"><h4>™️ Trademark</h4><p>Protects brand identifiers — names, logos, slogans that distinguish one business from another.</p></div>
+    <div class="card"><h4>✏️ Industrial Design</h4><p>Protects the visual/aesthetic appearance of a product — its shape, pattern, or ornamentation.</p></div>
+    <div class="card"><h4>🤫 Trade Secret</h4><p>Protects confidential business information (like a secret recipe) that is not publicly disclosed.</p></div>
+    <div class="card"><h4>🌾 Geographical Indication (GI)</h4><p>Protects products originating from a specific place known for particular qualities (e.g., Darjeeling Tea).</p></div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Nature of Intellectual Property — Key Characteristics</h3>
+  <div class="card-grid">
+    <div class="card"><h4>🧠 Intangible</h4><p>IP has no physical form — it's an idea or expression, not a physical object.</p></div>
+    <div class="card"><h4>⏳ Time-Bound</h4><p>Most IP rights (like patents, 20 years) last for a limited period, after which they enter the public domain.</p></div>
+    <div class="card"><h4>🌍 Territorial</h4><p>IP protection is generally limited to the country/region where it was registered, unless extended via treaties.</p></div>
+    <div class="card"><h4>🔁 Transferable</h4><p>IP rights can be sold, licensed, or inherited, just like physical property.</p></div>
+  </div>
+
+  <div class="callout tip"><div class="icon">💡</div><div><h4>Simple Way to Remember</h4><p>Patent = new invention. Copyright = creative expression. Trademark = brand identity. Design = how a product looks. Trade Secret = confidential know-how.</p></div></div>
+
+  <div class="keypoints"><h4>Key Takeaways</h4><ul>
+    <li>IPR protects creations of the mind and rewards innovation with exclusive, time-limited rights.</li>
+    <li>The main branches are Patents, Copyrights, Trademarks, Designs, Trade Secrets, and Geographical Indications.</li>
+    <li>IP is intangible, time-bound, territorial, and transferable in nature.</li>
+  </ul></div>
+  <a class="backtotop" href="#top">↑ Back to Table of Contents</a>
+</section>
+
+<!-- ========== TOPIC 6: IPR TOOLKIT ========== -->
+<section class="topic" id="topic6">
+  <div class="topic-head">
+    <div class="topic-badge">🧰</div>
+    <div><div class="topic-eyebrow">Topic 6</div><h2>The IPR Toolkit: Patents, Designs, Trade &amp; Copyrights</h2></div>
+  </div>
+  <div class="topic-intro"><p>Think of IPR as a toolkit — each tool (patent, design, trademark, copyright) is built for protecting a different kind of creative or business output.</p></div>
+
+  <h3 class="subhead"><span class="dot"></span>Comparing the Four Core IPR Tools</h3>
+  <table class="simple">
+    <tr><th>Tool</th><th>Protects</th><th>Duration (India)</th><th>Example</th></tr>
+    <tr><td>Patent</td><td>New invention / process</td><td>20 years</td><td>A new drug formula</td></tr>
+    <tr><td>Copyright</td><td>Original creative expression</td><td>Author's life + 60 years</td><td>A novel, song, or software code</td></tr>
+    <tr><td>Trademark</td><td>Brand name/logo/slogan</td><td>10 years (renewable indefinitely)</td><td>A company's logo</td></tr>
+    <tr><td>Industrial Design</td><td>Visual appearance of a product</td><td>10 years (+5 year extension)</td><td>Shape of a smartphone</td></tr>
+  </table>
+
+  <h3 class="subhead"><span class="dot"></span>Choosing the Right Tool</h3>
+  <div class="card-grid">
+    <div class="card"><h4>🧪 Use a Patent When...</h4><p>You've invented a genuinely new product or technical process that solves a problem in a novel way.</p></div>
+    <div class="card"><h4>©️ Use Copyright When...</h4><p>You've created an original written, artistic, musical, or software work.</p></div>
+    <div class="card"><h4>™️ Use a Trademark When...</h4><p>You want to protect your brand's name, logo, or identity from being copied by competitors.</p></div>
+    <div class="card"><h4>✏️ Use a Design Registration When...</h4><p>The unique visual look of your product (not its function) is what sets it apart.</p></div>
+  </div>
+
+  <div class="callout warn"><div class="icon">⚠️</div><div><h4>Important Distinction</h4><p>A single product can require multiple IP tools at once — e.g., a smartphone may need a patent (its technology), a design registration (its shape), a trademark (its brand name), and copyright (its software/UI).</p></div></div>
+
+  <div class="keypoints"><h4>Key Takeaways</h4><ul>
+    <li>Each IPR tool protects a distinct type of creation — invention, expression, brand, or appearance.</li>
+    <li>Duration and scope of protection vary significantly between patents, copyrights, trademarks, and designs.</li>
+    <li>Complex products often need several overlapping IP protections simultaneously.</li>
+  </ul></div>
+  <a class="backtotop" href="#top">↑ Back to Table of Contents</a>
+</section>
+
+<!-- ========== TOPIC 7: COPYRIGHT LAW & INFRINGEMENT ========== -->
+<section class="topic" id="topic7">
+  <div class="topic-head">
+    <div class="topic-badge">©️</div>
+    <div><div class="topic-eyebrow">Topic 7</div><h2>Copyright Law &amp; Copyright Infringement Mechanics</h2></div>
+  </div>
+  <div class="topic-intro"><p>Copyright automatically protects an original creative work the moment it is created and fixed in a tangible form — no registration is legally required in India, though registering strengthens legal proof.</p></div>
+
+  <h3 class="subhead"><span class="dot"></span>What Copyright Protects (Copyright Act, 1957)</h3>
+  <div class="card-grid">
+    <div class="card"><h4>📖 Literary Works</h4><p>Books, articles, computer programs, and even databases.</p></div>
+    <div class="card"><h4>🎵 Musical Works</h4><p>Original compositions, including the notation of the music itself.</p></div>
+    <div class="card"><h4>🎨 Artistic Works</h4><p>Paintings, photographs, sculptures, and drawings.</p></div>
+    <div class="card"><h4>🎬 Cinematographic Films</h4><p>Movies, videos, and any visual recording with sound.</p></div>
+    <div class="card"><h4>🎙️ Sound Recordings</h4><p>Recorded performances, distinct from the underlying musical composition.</p></div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Rights Given to a Copyright Owner</h3>
+  <div class="card-grid">
+    <div class="card"><h4>🖨️ Reproduction Right</h4><p>Only the owner can make copies of the work.</p></div>
+    <div class="card"><h4>📤 Distribution Right</h4><p>Only the owner can sell or distribute copies publicly.</p></div>
+    <div class="card"><h4>🎭 Right to Adapt</h4><p>Only the owner can create derivative works (e.g., a film based on a novel).</p></div>
+    <div class="card"><h4>📢 Right to Public Performance</h4><p>Only the owner can authorize public display or performance of the work.</p></div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>How Copyright Infringement Is Determined</h3>
+  <div class="flow-wrap">
+    <div class="flow-title">🔍 The Copyright Infringement Test</div>
+    <div class="flow-row">
+      <div class="flow-step"><span class="num">1</span>Is the Work Original?<small>Owner must hold valid copyright</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">2</span>Was There Access?<small>Could the copier have seen it?</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">3</span>Substantial Similarity?<small>Are the works meaningfully alike?</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">4</span>Any Valid Defense?<small>Fair use / fair dealing exception?</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">5</span>Infringement Verdict<small>Court's final decision</small></div>
+    </div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Common Types of Infringement</h3>
+  <table class="simple">
+    <tr><th>Type</th><th>Example</th></tr>
+    <tr><td>Direct Infringement</td><td>Copying and selling a book without the author's permission</td></tr>
+    <tr><td>Online Piracy</td><td>Illegally downloading or streaming movies/music</td></tr>
+    <tr><td>Software Piracy</td><td>Using unlicensed/cracked versions of paid software</td></tr>
+    <tr><td>Plagiarism</td><td>Presenting someone else's written work as your own</td></tr>
+  </table>
+
+  <div class="keypoints"><h4>Key Takeaways</h4><ul>
+    <li>Copyright protects original literary, artistic, musical, and cinematographic works automatically upon creation.</li>
+    <li>Owners hold exclusive rights to reproduce, distribute, adapt, and publicly perform their work.</li>
+    <li>Infringement is judged through originality, access, substantial similarity, and possible fair-use defenses.</li>
+  </ul></div>
+  <a class="backtotop" href="#top">↑ Back to Table of Contents</a>
+</section>
+
+<!-- ========== TOPIC 8: PATENTING PROCESS ========== -->
+<section class="topic" id="topic8">
+  <div class="topic-head">
+    <div class="topic-badge">🧪</div>
+    <div><div class="topic-eyebrow">Topic 8</div><h2>Patents: Process of Patenting and Development</h2></div>
+  </div>
+  <div class="topic-intro"><p>A patent gives an inventor the exclusive right to make, use, or sell their invention for a fixed period — but only after passing through a formal legal process.</p></div>
+
+  <h3 class="subhead"><span class="dot"></span>The Three Criteria for Patentability</h3>
+  <div class="card-grid">
+    <div class="card"><h4>🆕 Novelty</h4><p>The invention must be genuinely new — not published or publicly known anywhere before.</p></div>
+    <div class="card"><h4>🧩 Non-Obviousness (Inventive Step)</h4><p>It must not be an obvious next step to someone skilled in that particular field.</p></div>
+    <div class="card"><h4>🏭 Industrial Applicability</h4><p>It must be capable of being made or used in some kind of industry.</p></div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>The Complete Patenting Process</h3>
+  <div class="flow-wrap">
+    <div class="flow-title">🔁 Patent Filing to Grant — Step by Step</div>
+    <div class="flow-row">
+      <div class="flow-step"><span class="num">1</span>Idea/Invention<small>Conceive the innovation</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">2</span>Prior Art Search<small>Check nothing similar exists</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">3</span>Draft Application<small>Write claims &amp; specification</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">4</span>File with Patent Office<small>Provisional or complete</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">5</span>Publication<small>18 months after filing</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">6</span>Examination<small>Request required within 48 months</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">7</span>Respond to Objections<small>Address examiner's report</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">8</span>Grant of Patent<small>Rights become enforceable</small></div>
+    </div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Provisional vs. Complete Application</h3>
+  <table class="simple">
+    <tr><th>Application Type</th><th>Purpose</th><th>Timeline</th></tr>
+    <tr><td>Provisional Application</td><td>Secures an early filing date while invention is still being finalized</td><td>Must be followed by complete application within 12 months</td></tr>
+    <tr><td>Complete Application</td><td>Contains full technical description and legal claims</td><td>Starts formal examination process</td></tr>
+  </table>
+
+  <div class="keypoints"><h4>Key Takeaways</h4><ul>
+    <li>An invention must be novel, non-obvious, and industrially applicable to be patentable.</li>
+    <li>The patenting journey moves from idea → prior art search → drafting → filing → publication → examination → grant.</li>
+    <li>A provisional application secures an early filing date while the full application is being prepared.</li>
+  </ul></div>
+  <a class="backtotop" href="#top">↑ Back to Table of Contents</a>
+</section>
+
+<!-- ========== TOPIC 9: PATENT SEARCHING, OWNERSHIP, TRANSFER ========== -->
+<section class="topic" id="topic9">
+  <div class="topic-head">
+    <div class="topic-badge">🔎</div>
+    <div><div class="topic-eyebrow">Topic 9</div><h2>Patent Searching Process, Ownership Rights, and Transfer</h2></div>
+  </div>
+  <div class="topic-intro"><p>Before spending money filing a patent, inventors must confirm their idea is truly new — and once granted, must understand who owns it and how it can change hands.</p></div>
+
+  <h3 class="subhead"><span class="dot"></span>The Patent Search (Prior Art Search) Process</h3>
+  <div class="flow-wrap">
+    <div class="flow-title">🔍 How a Prior Art Search Is Conducted</div>
+    <div class="flow-row">
+      <div class="flow-step"><span class="num">1</span>Identify Keywords<small>Core technical concept</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">2</span>Search Databases<small>Patent offices, Google Patents</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">3</span>Review Similar Patents<small>Compare claims &amp; scope</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">4</span>Assess Novelty<small>Confirm gap exists</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">5</span>Decision to File<small>Proceed or redesign</small></div>
+    </div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Who Owns a Patent?</h3>
+  <div class="card-grid">
+    <div class="card"><h4>👤 Individual Inventor</h4><p>An independent inventor owns the patent personally, unless assigned elsewhere.</p></div>
+    <div class="card"><h4>🏢 Employer Ownership</h4><p>If an invention is made during employment and within job duties, the employer typically owns the patent (per the employment contract).</p></div>
+    <div class="card"><h4>🤝 Joint Ownership</h4><p>Multiple inventors can jointly own a patent, each with equal rights unless agreed otherwise.</p></div>
+    <div class="card"><h4>🎓 Institutional Ownership</h4><p>Universities/research bodies often own patents developed using their funding or facilities.</p></div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Transferring Patent Rights</h3>
+  <table class="simple">
+    <tr><th>Method</th><th>What Happens</th></tr>
+    <tr><td>Assignment</td><td>Complete transfer of ownership to another person or company, usually for payment</td></tr>
+    <tr><td>License</td><td>Owner permits another party to use the patent while retaining ownership</td></tr>
+    <tr><td>Exclusive License</td><td>Only one licensee is permitted to use the patent, even excluding the original owner</td></tr>
+    <tr><td>Non-Exclusive License</td><td>Multiple parties can be licensed to use the same patent simultaneously</td></tr>
+  </table>
+
+  <div class="callout tip"><div class="icon">💡</div><div><h4>Simple Way to Remember</h4><p>Assignment = selling the house. License = renting it out while still owning it.</p></div></div>
+
+  <div class="keypoints"><h4>Key Takeaways</h4><ul>
+    <li>A thorough prior art search prevents wasted time and money on a non-novel invention.</li>
+    <li>Ownership can rest with an individual, employer, joint inventors, or an institution depending on context.</li>
+    <li>Patent rights can be transferred via assignment (full sale) or licensing (permitted use).</li>
+  </ul></div>
+  <a class="backtotop" href="#top">↑ Back to Table of Contents</a>
+</section>
+
+<!-- ========== TOPIC 10: PATENT ACT OF INDIA ========== -->
+<section class="topic" id="topic10">
+  <div class="topic-head">
+    <div class="topic-badge">📜</div>
+    <div><div class="topic-eyebrow">Topic 10</div><h2>Patent Act of India: Provisions and Compliance</h2></div>
+  </div>
+  <div class="topic-intro"><p>The Patents Act, 1970 (amended several times, most notably in 2005 for TRIPS compliance) is the primary law governing patents in India.</p></div>
+
+  <h3 class="subhead"><span class="dot"></span>Key Provisions</h3>
+  <div class="card-grid">
+    <div class="card"><h4>⏳ Term of Protection</h4><p>A patent in India is valid for 20 years from the date of filing.</p></div>
+    <div class="card"><h4>🚫 Non-Patentable Inventions (Section 3)</h4><p>Certain things cannot be patented, including mere discoveries, mathematical methods, and (with specific exceptions) some software and business methods.</p></div>
+    <div class="card"><h4>🌾 Section 3(d)</h4><p>A well-known provision preventing "evergreening" — patenting a minor modification of an already known substance (e.g., new form of a known drug) without genuine enhanced efficacy.</p></div>
+    <div class="card"><h4>⚖️ Compulsory Licensing</h4><p>The government can allow a third party to produce a patented invention (e.g., an essential medicine) without the owner's consent under specific public-interest conditions.</p></div>
+    <div class="card"><h4>🏛️ Patent Office &amp; Appellate Board</h4><p>Applications are examined by the Indian Patent Office; disputes can be appealed through designated tribunals.</p></div>
+    <div class="card"><h4>🌍 TRIPS Compliance</h4><p>India's Patent Act aligns with the WTO's TRIPS Agreement, enabling international patent recognition standards.</p></div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Compliance Requirements for Applicants</h3>
+  <div class="card-grid">
+    <div class="card"><h4>📝 Complete Disclosure</h4><p>Applicants must fully and clearly describe the invention so a skilled person could reproduce it.</p></div>
+    <div class="card"><h4>💰 Renewal Fees</h4><p>Annual renewal fees must be paid to keep the patent active for its full 20-year term.</p></div>
+    <div class="card"><h4>🏭 Working Statement</h4><p>Patentees must periodically confirm whether the patented invention is actually being used/manufactured in India.</p></div>
+  </div>
+
+  <div class="keypoints"><h4>Key Takeaways</h4><ul>
+    <li>The Patents Act, 1970 provides a 20-year protection term and defines what cannot be patented.</li>
+    <li>Section 3(d) specifically prevents patent "evergreening" of pharmaceutical substances.</li>
+    <li>Compulsory licensing balances patent-holder rights with public health/interest needs.</li>
+  </ul></div>
+  <a class="backtotop" href="#top">↑ Back to Table of Contents</a>
+</section>
+
+<!-- ========== TOPIC 11: DESIGN PROCESS ========== -->
+<section class="topic" id="topic11">
+  <div class="topic-head">
+    <div class="topic-badge">✏️</div>
+    <div><div class="topic-eyebrow">Topic 11</div><h2>Design Process and Core Principles</h2></div>
+  </div>
+  <div class="topic-intro"><p>"Design" in IPR refers to the unique visual appearance of a product — its shape, pattern, lines, or ornamentation — not how it functions internally.</p></div>
+
+  <h3 class="subhead"><span class="dot"></span>The Design Development Process</h3>
+  <div class="flow-wrap">
+    <div class="flow-title">🔁 A Typical Product Design Process</div>
+    <div class="flow-row">
+      <div class="flow-step"><span class="num">1</span>Empathize<small>Understand user needs</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">2</span>Define<small>Frame the design problem</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">3</span>Ideate<small>Brainstorm visual concepts</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">4</span>Prototype<small>Build a sample/model</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">5</span>Test<small>Gather feedback &amp; refine</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">6</span>Register<small>File for design protection</small></div>
+    </div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Core Principles of Good Design</h3>
+  <div class="card-grid">
+    <div class="card"><h4>🎯 Originality</h4><p>The design must be new and not previously published or used anywhere.</p></div>
+    <div class="card"><h4>👁️ Visual Appeal</h4><p>Design protection is about how a product looks and is judged solely by the eye.</p></div>
+    <div class="card"><h4>⚙️ Distinct from Function</h4><p>A design protects appearance only — the underlying mechanism/function is covered separately by a patent.</p></div>
+    <div class="card"><h4>🏭 Applied to an Article</h4><p>A registrable design must be applied to an actual manufactured product, not exist as an abstract idea alone.</p></div>
+  </div>
+
+  <div class="callout tip"><div class="icon">💡</div><div><h4>Simple Way to Remember</h4><p>If two products work exactly the same way but look different, only their outer look can be protected as a "Design" — the working mechanism itself needs a Patent instead.</p></div></div>
+
+  <div class="keypoints"><h4>Key Takeaways</h4><ul>
+    <li>Design protection covers a product's appearance, not its function.</li>
+    <li>The design process moves through empathize, define, ideate, prototype, test, and finally registration.</li>
+    <li>Originality, visual appeal, and application to a real article are core requirements.</li>
+  </ul></div>
+  <a class="backtotop" href="#top">↑ Back to Table of Contents</a>
+</section>
+
+<!-- ========== TOPIC 12: DESIGN ACT ========== -->
+<section class="topic" id="topic12">
+  <div class="topic-head">
+    <div class="topic-badge">📐</div>
+    <div><div class="topic-eyebrow">Topic 12</div><h2>The Design Act: Framework and Applications</h2></div>
+  </div>
+  <div class="topic-intro"><p>The Designs Act, 2000 governs the registration and protection of industrial designs in India.</p></div>
+
+  <h3 class="subhead"><span class="dot"></span>Key Features of the Designs Act, 2000</h3>
+  <div class="card-grid">
+    <div class="card"><h4>⏳ Duration of Protection</h4><p>Initial protection of 10 years, extendable by a further 5 years upon renewal (total 15 years maximum).</p></div>
+    <div class="card"><h4>🚫 What Cannot Be Registered</h4><p>Designs that are not new, are purely functional, contain scandalous material, or are already published cannot be registered.</p></div>
+    <div class="card"><h4>🏛️ Controller of Designs</h4><p>Applications are examined and approved by the Controller General of Patents, Designs, and Trademarks.</p></div>
+    <div class="card"><h4>⚖️ Piracy of Design</h4><p>Unauthorized copying or imitation of a registered design for commercial purposes is legally actionable.</p></div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>The Design Application Process</h3>
+  <div class="flow-wrap">
+    <div class="flow-title">🔁 Filing a Design Application in India</div>
+    <div class="flow-row">
+      <div class="flow-step"><span class="num">1</span>Prepare Representation<small>Drawings/photos of the design</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">2</span>File Application<small>With Design Office</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">3</span>Examination<small>Check novelty &amp; compliance</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">4</span>Respond to Objections<small>If any raised</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">5</span>Registration &amp; Certificate<small>Design rights secured</small></div>
+    </div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Real-World Applications</h3>
+  <div class="card-grid">
+    <div class="card"><h4>📱 Consumer Electronics</h4><p>The unique shape of a smartphone or the layout of a control panel.</p></div>
+    <div class="card"><h4>👗 Fashion &amp; Textiles</h4><p>Fabric patterns, garment silhouettes, and footwear designs.</p></div>
+    <div class="card"><h4>🍾 Packaging</h4><p>Distinctive bottle shapes or container designs used by brands.</p></div>
+    <div class="card"><h4>🚗 Automotive</h4><p>The external body styling of vehicles.</p></div>
+  </div>
+
+  <div class="keypoints"><h4>Key Takeaways</h4><ul>
+    <li>The Designs Act, 2000 offers up to 15 years of protection (10 years + 5-year renewal) for a product's visual appearance.</li>
+    <li>Purely functional features and previously published designs cannot be registered.</li>
+    <li>Design protection is widely applied across electronics, fashion, packaging, and automotive industries.</li>
+  </ul></div>
+  <a class="backtotop" href="#top">↑ Back to Table of Contents</a>
+</section>
+
+<!-- ========== TOPIC 13: CYBER LAWS & LEGAL IMPLEMENTATION ========== -->
+<section class="topic" id="topic13">
+  <div class="topic-head">
+    <div class="topic-badge">🏛️</div>
+    <div><div class="topic-eyebrow">Topic 13</div><h2>Cyber Laws and Legal Implementations</h2></div>
+  </div>
+  <div class="topic-intro"><p>Beyond individual acts, cyber law in India works as a coordinated ecosystem of legislation, enforcement bodies, and judicial mechanisms.</p></div>
+
+  <h3 class="subhead"><span class="dot"></span>India's Cyber Legal Framework</h3>
+  <div class="org">
+    <div class="org-node">Constitution of India &amp; Parliament</div>
+    <div class="org-connector"></div>
+    <div class="org-children">
+      <div class="org-child">IT Act, 2000<small>Core cyber crime &amp; digital signature law</small></div>
+      <div class="org-child">Copyright Act, 1957<small>Protects creative works</small></div>
+      <div class="org-child">Patents Act, 1970<small>Protects inventions</small></div>
+      <div class="org-child">Designs Act, 2000<small>Protects product appearance</small></div>
+      <div class="org-child">DPDP Act, 2023<small>Protects personal data</small></div>
+    </div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Enforcement &amp; Implementation Mechanisms</h3>
+  <div class="card-grid">
+    <div class="card"><h4>🏛️ Cyber Appellate Tribunal</h4><p>Hears appeals against orders passed under the IT Act.</p></div>
+    <div class="card"><h4>👮 Cyber Crime Cells</h4><p>State-level police units specifically trained to investigate cyber offences.</p></div>
+    <div class="card"><h4>🖥️ CERT-In</h4><p>Coordinates technical incident response and issues security advisories nationwide.</p></div>
+    <div class="card"><h4>⚖️ Adjudicating Officers</h4><p>Handle compensation claims for damages under Section 43 of the IT Act.</p></div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>How a Cyber Law Case Typically Proceeds</h3>
+  <div class="flow-wrap">
+    <div class="flow-title">🔁 Legal Implementation Flow</div>
+    <div class="flow-row">
+      <div class="flow-step"><span class="num">1</span>Offence Occurs<small>Hacking, fraud, data theft</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">2</span>Complaint/FIR Filed<small>Cyber crime cell or portal</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">3</span>Investigation<small>Digital forensics gathered</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">4</span>Charges Filed<small>Under relevant IT Act sections</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">5</span>Trial/Adjudication<small>Court or tribunal decides</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">6</span>Judgment<small>Penalty, compensation, or acquittal</small></div>
+    </div>
+  </div>
+
+  <div class="keypoints"><h4>Key Takeaways</h4><ul>
+    <li>Cyber law in India spans multiple acts covering crime, copyright, patents, designs, and data protection together.</li>
+    <li>Specialized bodies like Cyber Crime Cells, CERT-In, and the Cyber Appellate Tribunal implement and enforce these laws.</li>
+    <li>A cyber case follows a structured legal path from complaint to investigation to judgment.</li>
+  </ul></div>
+  <a class="backtotop" href="#top">↑ Back to Table of Contents</a>
+</section>
+
+<!-- ========== TOPIC 14: DIGITAL CONTENT PROTECTION ========== -->
+<section class="topic" id="topic14">
+  <div class="topic-head">
+    <div class="topic-badge">🔐</div>
+    <div><div class="topic-eyebrow">Topic 14</div><h2>Digital Content Protection Tools and Strategies</h2></div>
+  </div>
+  <div class="topic-intro"><p>Owning a copyright or patent on paper is not enough — creators also use technical tools to actively prevent unauthorized copying of their digital content.</p></div>
+
+  <h3 class="subhead"><span class="dot"></span>Key Digital Content Protection Tools</h3>
+  <div class="card-grid">
+    <div class="card"><h4>🔏 DRM (Digital Rights Management)</h4><p>Software-based restrictions that control how digital content (e-books, movies, music) can be copied, shared, or played.</p></div>
+    <div class="card"><h4>🖼️ Digital Watermarking</h4><p>Embeds a hidden or visible mark identifying the owner within an image, video, or audio file.</p></div>
+    <div class="card"><h4>🔐 Encryption</h4><p>Converts content into unreadable code, accessible only with the correct decryption key.</p></div>
+    <div class="card"><h4>🖊️ Digital Signatures</h4><p>Verifies the authenticity and integrity of a digital document or software, proving it hasn't been tampered with.</p></div>
+    <div class="card"><h4>🌐 Content ID Systems</h4><p>Automated systems (used by platforms like YouTube) that scan uploads and match them against a database of copyrighted content.</p></div>
+    <div class="card"><h4>📜 Licensing Agreements (EULA)</h4><p>Legal terms defining exactly how a buyer/user is permitted to use purchased digital content.</p></div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Strategy: Layered Content Protection</h3>
+  <div class="stack">
+    <div class="stack-layer">Legal Protection <span class="tag">Copyright / License / EULA</span></div>
+    <div class="stack-layer">Technical Protection <span class="tag">DRM / Encryption</span></div>
+    <div class="stack-layer">Detection &amp; Monitoring <span class="tag">Watermarking / Content ID</span></div>
+    <div class="stack-layer">Enforcement <span class="tag">Takedown Notices / Legal Action</span></div>
+  </div>
+
+  <h3 class="subhead"><span class="dot"></span>Practical Steps Creators Can Take</h3>
+  <div class="card-grid">
+    <div class="card"><h4>📝 Register Your Work</h4><p>While copyright is automatic, formal registration provides stronger legal evidence in court.</p></div>
+    <div class="card"><h4>🚫 Send Takedown Notices</h4><p>Most platforms allow copyright owners to request removal of infringing content quickly.</p></div>
+    <div class="card"><h4>🔍 Monitor the Internet</h4><p>Regularly search for unauthorized copies of your work using reverse image/content search tools.</p></div>
+    <div class="card"><h4>📄 Use Clear Licensing Terms</h4><p>Specify exactly how others may (or may not) use your content when you share or sell it.</p></div>
+  </div>
+
+  <div class="callout tip"><div class="icon">💡</div><div><h4>Simple Way to Remember</h4><p>Law gives you the right to stop copying; technical tools (DRM, watermarks, encryption) make copying harder in the first place — together they form a complete protection strategy.</p></div></div>
+
+  <div class="keypoints"><h4>Key Takeaways</h4><ul>
+    <li>Digital content protection combines legal tools (copyright, licensing) with technical tools (DRM, encryption, watermarking).</li>
+    <li>Automated systems like Content ID help detect infringement at scale across large platforms.</li>
+    <li>A layered strategy — legal, technical, monitoring, and enforcement — offers the strongest real-world protection.</li>
+  </ul></div>
+  <a class="backtotop" href="#top">↑ Back to Table of Contents</a>
+</section>
+
+</div>
+
+<footer>
+  <div class="fshield">⚖️</div>
+  <p style="color:#bcd6f5; margin-bottom:6px;"><b>Unit 4: Cyber Security Prevention, Cyber Law &amp; IPR</b> — A Complete Visual Study Guide</p>
+  <p style="color:#8fb4de; font-size:0.8rem; max-width:640px; margin:0 auto;">This guide is for educational purposes. For official cyber crime reporting in India, use <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a> or call helpline <b>1930</b>. For patent, design, and trademark filings, refer to the official Indian Patent Office portal.</p>
+</footer>
+
+</body>
+</html>
